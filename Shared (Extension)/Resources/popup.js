@@ -7,7 +7,6 @@ document.addEventListener('DOMContentLoaded', function() {
     let isSelectionModeActive = false;
     const currentSiteIdentifier = "youtube";
 
-    const SUNSET_OPENS_INTERVAL = 10;
     const SUNSET_OPENS_AFTER_DISMISS = 25;
 
     let opensCount = localStorage.getItem('opensCount');
@@ -23,7 +22,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const dismissRaw = localStorage.getItem('sunsetDismissedAtOpen');
         const dismissedAt = dismissRaw ? parseInt(dismissRaw, 10) : null;
         if (dismissedAt === null) {
-            return opensCount === 1 || opensCount % SUNSET_OPENS_INTERVAL === 0;
+            return true;
         }
         const sinceDismiss = opensCount - dismissedAt;
         return sinceDismiss >= SUNSET_OPENS_AFTER_DISMISS && sinceDismiss % SUNSET_OPENS_AFTER_DISMISS === 0;
@@ -35,7 +34,6 @@ document.addEventListener('DOMContentLoaded', function() {
         const version = browser.runtime.getManifest().version;
         const lastVersion = localStorage.getItem('sunsetBannerVersion');
         if (lastVersion !== version) {
-            localStorage.setItem('sunsetBannerVersion', version);
             localStorage.removeItem('sunsetDismissedAtOpen');
         }
         banner.style.display = 'block';
@@ -47,11 +45,21 @@ document.addEventListener('DOMContentLoaded', function() {
 
     document.getElementById('sunsetDismissButton').addEventListener('click', function() {
         localStorage.setItem('sunsetDismissedAtOpen', String(opensCount));
+        localStorage.setItem('sunsetBannerVersion', browser.runtime.getManifest().version);
         const banner = document.getElementById('sunsetBanner');
         if (banner) {
             banner.style.display = 'none';
         }
     });
+
+    const reddFocusAppStoreUrl = 'https://apps.apple.com/app/id1660218371';
+    const reddFocusLink = document.getElementById('sunsetReddFocusLink');
+    if (reddFocusLink) {
+        reddFocusLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            browser.tabs.create({ url: reddFocusAppStoreUrl });
+        });
+    }
 
     browser.storage.sync.get("addFriction", function(result) {
         var frictionToggle = document.getElementById("frictionToggle");

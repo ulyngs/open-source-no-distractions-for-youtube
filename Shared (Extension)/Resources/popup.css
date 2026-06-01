@@ -558,14 +558,16 @@ footer .toggle-group {
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.sunset-banner-btn-primary {
+a.sunset-banner-btn-primary,
+a.sunset-banner-btn-primary:link,
+a.sunset-banner-btn-primary:visited,
+a.sunset-banner-btn-primary:hover {
     background-color: #1a1a1a;
     color: #ffffff;
 }
 
-.sunset-banner-btn-primary:hover {
+a.sunset-banner-btn-primary:hover {
     background-color: #2d2d2d;
-    color: #ffffff;
 }
 
 #sunsetDismissButton.sunset-banner-btn {
@@ -592,8 +594,10 @@ footer .toggle-group {
         color: gray;
     }
 
-    .sunset-banner-btn-primary,
-    .sunset-banner-btn-primary:hover {
+    a.sunset-banner-btn-primary,
+    a.sunset-banner-btn-primary:link,
+    a.sunset-banner-btn-primary:visited,
+    a.sunset-banner-btn-primary:hover {
         color: #ffffff;
     }
 
