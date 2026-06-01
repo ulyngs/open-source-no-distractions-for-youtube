@@ -52,12 +52,20 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    const reddFocusAppStoreUrl = 'https://apps.apple.com/app/id1660218371';
+    const reddFocusAppId = '1660218371';
+    function getReddFocusAppStoreUrl() {
+        const isMac = /Macintosh|MacIntel|Mac OS X/i.test(navigator.userAgent);
+        if (isMac) {
+            return 'macappstore://apps.apple.com/app/id' + reddFocusAppId;
+        }
+        return 'https://apps.apple.com/app/id' + reddFocusAppId;
+    }
     const reddFocusLink = document.getElementById('sunsetReddFocusLink');
     if (reddFocusLink) {
+        reddFocusLink.href = getReddFocusAppStoreUrl();
         reddFocusLink.addEventListener('click', function(e) {
             e.preventDefault();
-            browser.tabs.create({ url: reddFocusAppStoreUrl });
+            browser.tabs.create({ url: getReddFocusAppStoreUrl() });
         });
     }
 
