@@ -2,13 +2,24 @@
     color-scheme: light dark;
 }
 
+html {
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+
 body {
     width: 200px;
+    max-width: 100%;
     padding: 5px 10px 100px 10px;
     font-family: system-ui;
     text-align: center;
     background-color: #F5F5F5;
     color: #333333;
+    overflow-x: hidden;
 }
 
 .website-toggle {
@@ -495,14 +506,75 @@ footer .toggle-group {
     margin-top: 2px;
 }
 
-.review-prompt-content {
-    margin-bottom: 1.5em;
+#sunsetBanner {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
 }
 
+.sunset-banner {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 1em;
+    text-align: center;
+}
 
+.sunset-banner p {
+    font-size: 0.85em;
+    font-weight: 500;
+    line-height: 1.35;
+    margin: 0 0 0.45em;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    hyphens: auto;
+}
 
-#noThanksButton {
-    margin-top: 1.5em;
+.sunset-banner-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35em;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.sunset-banner-btn {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 6px 12px;
+    font-size: 0.85em;
+    font-weight: 500;
+    font-family: inherit;
+    line-height: 1.25;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    white-space: normal;
+    overflow-wrap: break-word;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sunset-banner-btn-primary {
+    background-color: #1a1a1a;
+    color: #ffffff;
+}
+
+.sunset-banner-btn-primary:hover {
+    background-color: #2d2d2d;
+    color: #ffffff;
+}
+
+#sunsetDismissButton.sunset-banner-btn {
+    background-color: rgb(228, 228, 231);
+    color: rgb(24, 24, 27);
+}
+
+#sunsetDismissButton.sunset-banner-btn:hover {
+    background-color: rgb(212, 212, 216);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -518,6 +590,20 @@ footer .toggle-group {
 
     a, a:visited {
         color: gray;
+    }
+
+    .sunset-banner-btn-primary,
+    .sunset-banner-btn-primary:hover {
+        color: #ffffff;
+    }
+
+    #sunsetDismissButton.sunset-banner-btn {
+        background-color: rgb(63, 63, 70);
+        color: rgb(250, 250, 250);
+    }
+
+    #sunsetDismissButton.sunset-banner-btn:hover {
+        background-color: rgb(82, 82, 91);
     }
     #sites-arrow path {
         fill: rgb(194, 194, 194);
@@ -609,7 +695,9 @@ p.how-to-description {
     }
 
     body {
-        width: 100%
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
     }
     #delay-content {
         margin: auto;
