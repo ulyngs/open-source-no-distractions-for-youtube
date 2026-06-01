@@ -7,7 +7,7 @@ The extension enables people to hide any distracting element on YouTube they wis
 
 All selectors have been updated for YouTube’s current layout, with some new additions.
 
-I am no longer separately maintaining this extension. Use our new open-source extension **ReDD Focus** instead (works on not just YouTube but ANY site) - Ulrik
+Note: **"No Distraction" for YouTube** is no longer being updated. If you run into issues, use our newer open-source tool **ReDD Focus**. It does all the same as this one, but works on ANY website and is continuously updated. - Ulrik
 
 - [App Store](https://apps.apple.com/app/id1660218371)
 - [Chrome](https://chromewebstore.google.com/detail/redd-focus-hide-distracti/hhblkhfdjijdinijakbmcpkmdfhoadcd) · [Firefox](https://addons.mozilla.org/en-GB/firefox/addon/reddfocus/)
