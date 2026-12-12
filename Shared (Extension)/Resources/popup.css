@@ -26,7 +26,7 @@ body {
     display: none;
 }
 #website-toggles {
-    display: inline;
+    display: block;
 }
 
 .smaller-font {
@@ -1090,4 +1090,93 @@ footer .friction-customisation {
     font-size: 0.85rem;
     color: #71717a;
     line-height: 1.5;
+}
+
+/* On/off switch at the top */
+.on-off-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 0 12px;
+}
+.on-off-row .switch {
+    vertical-align: middle;
+}
+.on-off-label {
+    font-size: 0.95em;
+    font-weight: 600;
+}
+
+/* Greyscale, Delay and Redirect */
+.site-controls {
+    text-align: left;
+}
+.site-controls.is-disabled {
+    opacity: 0.5;
+}
+/* Three square tiles: outlined when off, filled black when on (as the Save settings button) */
+.site-tiles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    margin-bottom: 6px;
+}
+.site-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 2px 6px;
+    border: 1px solid #c8c8c8;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #333333;
+    font-family: inherit;
+    font-size: 0.75em;
+    cursor: pointer;
+}
+.site-tile svg {
+    width: 18px;
+    height: 18px;
+}
+.site-tile:hover:not(:disabled) {
+    border-color: #888888;
+}
+.site-tile.is-on {
+    border-color: #1a1a1a;
+    background-color: #1a1a1a;
+    color: #ffffff;
+}
+.site-tile:disabled {
+    cursor: default;
+}
+.site-control-details {
+    margin: 4px 0 6px 0;
+    font-size: 0.9em;
+}
+.site-control-details[hidden],
+#redirectAllPagesRow[hidden] {
+    display: none;
+}
+#accessDelaySeconds {
+    width: 50px;
+}
+#redirectUrl {
+    width: 100%;
+    margin-top: 3px;
+}
+@media (prefers-color-scheme: dark) {
+    .site-tile {
+        border-color: #4a4a4a;
+        background-color: #2a2a2a;
+        color: #e5e5e5;
+    }
+    .site-tile.is-on {
+        border-color: #f2f2f2;
+        background-color: #f2f2f2;
+        color: #1a1a1a;
+    }
+}
+#redirectAllPagesRow {
+    margin-top: 5px;
 }

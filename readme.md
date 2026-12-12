@@ -3,17 +3,15 @@ Source code for the Safari extension "No Distractions" for YouTube, available fo
 
 The extension enables people to hide any distracting element on YouTube they wish.
 
-## Final update — 20 May 2026
+## Superseded by Digital Habits: Focus
 
-All selectors have been updated for YouTube’s current layout, with some new additions.
+**"No Distractions" for YouTube** has been superseded by **Digital Habits: Focus**, an open-source extension from the [Centre for Digital Habits](https://digitalhabits.org). It does the same as this one, but works on any website.
 
-Note: **"No Distraction" for YouTube** is no longer being updated. If you run into issues, use our newer open-source tool **ReDD Focus**. It does all the same as this one, but works on ANY website and is continuously updated. - Ulrik
+I will keep maintaining this extension, but I recommend that you use Digital Habits: Focus. - Ulrik Lyngs
 
 - [App Store](https://apps.apple.com/app/id1660218371)
-- [Chrome](https://chromewebstore.google.com/detail/redd-focus-hide-distracti/hhblkhfdjijdinijakbmcpkmdfhoadcd) · [Firefox](https://addons.mozilla.org/en-GB/firefox/addon/reddfocus/)
-- [Source code](https://github.com/ulyngs/reddfocus-open-source)
-
-Thank you to everyone who used and supported this extension over the years.
+- [Chrome](https://chromewebstore.google.com/detail/redd-focus-hide-distracti/hhblkhfdjijdinijakbmcpkmdfhoadcd) · [Edge](https://microsoftedge.microsoft.com/addons/detail/digital-habits-focus/gmjfgjdhnhcegfelcddbdljdffiaepam) · [Firefox](https://addons.mozilla.org/firefox/addon/digitalhabits-focus/)
+- [Source code](https://github.com/digitalhabits/dh-focus)
 
 ---
 

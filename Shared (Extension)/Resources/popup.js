@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', function() {
     const platformsWeTarget = ["youtube"];
-    const elementsThatCanBeHidden = ["youtubeSearch", "youtubeSearchPredict", "youtubeRecVids", "youtubeThumbnails", "youtubeNotifications", "youtubeProfileImg",
+    const elementsThatCanBeHidden = ["youtubeSearch", "youtubeSearchPredict", "youtubeRecVids", "youtubePlayables", "youtubeExploreTopics", "youtubeThumbnails", "youtubeNotifications", "youtubeProfileImg",
                                      "youtubeShorts", "youtubeSubscriptions", "youtubeYou", "youtubeHistory", "youtubeExplore", "youtubeMore",
                                      "youtubeRelated", "youtubeComments", "youtubeViews", "youtubeLikes", "youtubeSubscribers"];
     
@@ -177,6 +177,8 @@ document.addEventListener('DOMContentLoaded', function() {
         var currentToggle = document.getElementById(id_of_toggle);
         chrome.tabs.query({active: true, currentWindow: true}, function(tabs) {
             chrome.tabs.sendMessage(tabs[0].id, { method: "check", element: element_to_check }, function(response) {
+                void chrome.runtime.lastError;
+                response = response || {}; // no answer: not a YouTube tab
                 if (response.text === "hidden") {
                     currentToggle.checked = true;
                 } else if (response.text === "visible") {
@@ -204,6 +206,8 @@ document.addEventListener('DOMContentLoaded', function() {
         var currentButton = document.getElementById(id_of_toggle);
         chrome.tabs.query({active: true, currentWindow: true}, function(tabs) {
             chrome.tabs.sendMessage(tabs[0].id, { method: "check", element: element_to_check }, function(response) {
+                void chrome.runtime.lastError;
+                response = response || {}; // no answer: not a YouTube tab
                 if (response.text === "hidden") {
                     currentButton.setAttribute("data-state", "Off");
                 } else if (response.text === "visible") {
@@ -255,6 +259,14 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
+    // The switch at the top turns the whole extension on or off for YouTube.
+    function updateOnOffUI(on) {
+        document.getElementById("youtubeSwitchLabel").textContent = on ? "On" : "Off";
+        const siteControls = document.getElementById("siteControls");
+        siteControls.classList.toggle('is-disabled', !on);
+        siteControls.querySelectorAll('button, input').forEach(el => { el.disabled = !on; });
+    }
+
     function setSwitch(platform_to_check, id_of_switch) {
         var currentSwitch = document.getElementById(id_of_switch);
         var key = platform_to_check + "Status";
@@ -266,8 +278,10 @@ document.addEventListener('DOMContentLoaded', function() {
                     document.getElementById(item + "Toggle").disabled = true;
                 });
                 document.getElementById("youtubeAddElementButton").disabled = true;
+                updateOnOffUI(false);
             } else {
                 currentSwitch.checked = true;
+                updateOnOffUI(true);
             }
         });
     }
@@ -383,6 +397,7 @@ document.addEventListener('DOMContentLoaded', function() {
         var allCheckboxes = document.querySelectorAll('.dropdown.' + platform + ' .a-toggle input');
         var addButton = document.getElementById(platform + "AddElementButton");
         currentSwitch.addEventListener("change", function() {
+            updateOnOffUI(currentSwitch.checked);
             if (!currentSwitch.checked) {
                 elementsThatCanBeHidden.filter(elem => elem.indexOf(platform) !== -1).forEach(function(some_element) {
                     chrome.tabs.query({active: true, currentWindow: true}, function(tabs) {
@@ -390,6 +405,9 @@ document.addEventListener('DOMContentLoaded', function() {
                     });
                     document.getElementById(some_element + "Toggle").checked = false;
                 });
+                // Greyscale and a running delay stop too
+                sendToActiveTab({ method: "setGrayscale", enabled: false });
+                sendToActiveTab({ method: "accessDelayTurnedOff" });
                 allCheckboxes.forEach(aCheckbox => {
                     aCheckbox.disabled = true;
                 });
@@ -415,6 +433,9 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (addButton) addButton.disabled = false;
                 var key = platform + "Status";
                 browser.storage.sync.set({ [key]: true });
+                browser.storage.sync.get(grayscaleKey, function(result) {
+                    sendToActiveTab({ method: "setGrayscale", enabled: result[grayscaleKey] === true });
+                });
             }
         });
     });
@@ -428,7 +449,6 @@ document.addEventListener('DOMContentLoaded', function() {
             var currentHost = new URL(tab[0].url);
             if (currentHost.origin.includes(platform)) {
                 document.querySelector('.dropdown.' + platform).classList.add('shown');
-                document.querySelector('#website-toggles #toggle-' + platform).classList.add('shown-inline');
                 setupCustomElementControls();
                 const storageKey = `${platform}CustomHiddenElements`;
                 browser.storage.sync.get(storageKey, function(result) {
@@ -490,6 +510,118 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
+    /* Greyscale, Delay and Redirect: these act on all of YouTube, and show on any tab
+       (a redirect away from YouTube could not otherwise be switched off). */
+    const grayscaleKey = `${currentSiteIdentifier}GrayscaleStatus`;
+    const accessDelayKey = `${currentSiteIdentifier}AccessDelayStatus`;
+    const accessDelaySecondsKey = `${currentSiteIdentifier}AccessDelaySeconds`;
+    const redirectKey = `${currentSiteIdentifier}RedirectStatus`;
+    const redirectUrlKey = `${currentSiteIdentifier}RedirectUrl`;
+    const redirectAllPagesKey = `${currentSiteIdentifier}RedirectAllPages`;
+
+    const grayscaleToggle = document.getElementById("grayscaleToggle");
+    const accessDelayToggle = document.getElementById("accessDelayToggle");
+    const accessDelaySeconds = document.getElementById("accessDelaySeconds");
+    const redirectToggle = document.getElementById("redirectToggle");
+    const redirectUrl = document.getElementById("redirectUrl");
+    const redirectAllPages = document.getElementById("redirectAllPages");
+
+    function sendToActiveTab(message, callback) {
+        chrome.tabs.query({active: true, currentWindow: true}, function(tabs) {
+            chrome.tabs.sendMessage(tabs[0].id, message, function(response) {
+                void chrome.runtime.lastError; // no content script: not a YouTube tab
+                if (callback) callback(response);
+            });
+        });
+    }
+
+    function clampDelaySeconds(value) {
+        const parsed = parseInt(value, 10);
+        if (isNaN(parsed) || parsed < 5) return 5;
+        return Math.min(parsed, 600);
+    }
+
+    // "From every page" only matters when the redirect stays on YouTube.
+    function redirectStaysOnYouTube(raw) {
+        const value = raw.trim();
+        if (value.startsWith('/')) return true;
+        try {
+            const host = new URL(/^https?:\/\//i.test(value) ? value : 'https://' + value).hostname;
+            return /^((www|m)\.)?youtube\.com$/i.test(host) || /^(www\.)?youtu\.be$/i.test(host);
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function updateSiteControlDetails() {
+        document.getElementById("accessDelayDetails").hidden = !accessDelayToggle.checked;
+        document.getElementById("redirectDetails").hidden = !redirectToggle.checked;
+        document.getElementById("redirectAllPagesRow").hidden = !redirectStaysOnYouTube(redirectUrl.value);
+        document.querySelectorAll('.site-tile').forEach(function(tile) {
+            const on = document.getElementById(tile.dataset.toggle).checked;
+            tile.classList.toggle('is-on', on);
+            tile.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+    }
+
+    // A tile ticks or unticks its checkbox, as a click on the checkbox would
+    document.querySelectorAll('.site-tile').forEach(function(tile) {
+        tile.addEventListener('click', function() {
+            const toggle = document.getElementById(tile.dataset.toggle);
+            toggle.checked = !toggle.checked;
+            toggle.dispatchEvent(new Event('change'));
+        });
+    });
+
+    browser.storage.sync.get([grayscaleKey, accessDelayKey, accessDelaySecondsKey, redirectKey, redirectUrlKey, redirectAllPagesKey], function(result) {
+        grayscaleToggle.checked = result[grayscaleKey] === true;
+        accessDelayToggle.checked = result[accessDelayKey] === true;
+        accessDelaySeconds.value = clampDelaySeconds(result[accessDelaySecondsKey] !== undefined ? result[accessDelaySecondsKey] : 10);
+        redirectToggle.checked = result[redirectKey] === true;
+        redirectUrl.value = typeof result[redirectUrlKey] === 'string' ? result[redirectUrlKey] : '';
+        redirectAllPages.checked = result[redirectAllPagesKey] === true;
+        updateSiteControlDetails();
+        // On a YouTube tab, show what the page is doing now (greyscale may be switched but not yet saved)
+        sendToActiveTab({ method: "checkGrayscale" }, function(response) {
+            if (response && typeof response.enabled === 'boolean') {
+                grayscaleToggle.checked = response.enabled;
+                updateSiteControlDetails();
+            }
+        });
+    });
+
+    // Greyscale applies at once, like the hide options; Delay and Redirect act the next time YouTube loads.
+    grayscaleToggle.addEventListener('change', function() {
+        updateSiteControlDetails();
+        sendToActiveTab({ method: "setGrayscale", enabled: grayscaleToggle.checked });
+    });
+    accessDelayToggle.addEventListener('change', updateSiteControlDetails);
+    redirectToggle.addEventListener('change', function() {
+        updateSiteControlDetails();
+        if (redirectToggle.checked) redirectUrl.focus();
+    });
+    redirectUrl.addEventListener('input', updateSiteControlDetails);
+    accessDelaySeconds.addEventListener('change', function() {
+        accessDelaySeconds.value = clampDelaySeconds(accessDelaySeconds.value);
+    });
+
+    function saveSiteControls() {
+        const url = redirectUrl.value.trim();
+        // A redirect with nowhere to go is off
+        if (!url) redirectToggle.checked = false;
+        accessDelaySeconds.value = clampDelaySeconds(accessDelaySeconds.value);
+        updateSiteControlDetails();
+        browser.storage.sync.set({
+            [grayscaleKey]: grayscaleToggle.checked,
+            [accessDelayKey]: accessDelayToggle.checked,
+            [accessDelaySecondsKey]: clampDelaySeconds(accessDelaySeconds.value),
+            [redirectKey]: redirectToggle.checked,
+            [redirectUrlKey]: url,
+            [redirectAllPagesKey]: redirectAllPages.checked
+        });
+        if (!accessDelayToggle.checked) sendToActiveTab({ method: "accessDelayTurnedOff" });
+    }
+
     function delay(time) {
         return new Promise(resolve => setTimeout(resolve, time));
     }
@@ -510,6 +642,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             });
         });
+        saveSiteControls();
         let waitValue = parseInt(document.getElementById("waitTime").value);
         browser.storage.sync.set({ "waitTime": waitValue });
         browser.storage.sync.set({ "waitText": document.getElementById("waitText").value });

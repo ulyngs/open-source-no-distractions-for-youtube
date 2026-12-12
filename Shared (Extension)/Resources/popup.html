@@ -9,9 +9,9 @@
 <body>
     <div id="sunsetBanner" style="display: none;">
         <div class="sunset-banner">
-            <p>Note: "No Distraction" for YouTube is no longer being updated. If you run into issues, use our newer open-source tool ReDD Focus. It does all the same as this one, but works on ANY website and is continuously updated. - Ulrik</p>
+            <p>"No Distractions" for YouTube has been superseded by Digital Habits: Focus, from the Centre for Digital Habits, which does the same on any website. I will keep maintaining this extension, but I recommend the new one. - Ulrik Lyngs</p>
             <div class="sunset-banner-actions">
-                <a href="https://apps.apple.com/app/id1660218371" id="sunsetReddFocusLink" class="sunset-banner-btn sunset-banner-btn-primary">Get ReDD Focus</a>
+                <a href="https://apps.apple.com/app/id1660218371" id="sunsetReddFocusLink" class="sunset-banner-btn sunset-banner-btn-primary">Get Digital Habits: Focus</a>
                 <button type="button" id="sunsetDismissButton" class="sunset-banner-btn">Dismiss</button>
             </div>
         </div>
@@ -24,12 +24,49 @@
     <div id="popup-content" style="display: none;">
         <div class="toggle-wrapper">
             <div id="website-toggles">
-                <div id="toggle-youtube" class="website-toggle">
-                    <p class="website-label">YouTube</p>
+                <div id="toggle-youtube" class="on-off-row">
                     <label class="switch">
-                        <input type="checkbox" id="youtubeSwitch" checked name="youtubeSwitch">
+                        <input type="checkbox" id="youtubeSwitch" checked name="youtubeSwitch" aria-label="Turn the extension on or off">
                         <span class="slider round"></span>
                     </label>
+                    <span id="youtubeSwitchLabel" class="on-off-label">On</span>
+                </div>
+            </div>
+            <div class="toggle-group site-controls" id="siteControls">
+                <!-- Tiles that tick the checkboxes below; the checkboxes are what gets saved -->
+                <div class="site-tiles">
+                    <button type="button" class="site-tile" data-toggle="grayscaleToggle" aria-pressed="false">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+                        <span>Greyscale</span>
+                    </button>
+                    <button type="button" class="site-tile" data-toggle="accessDelayToggle" aria-pressed="false">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
+                        <span>Delay</span>
+                    </button>
+                    <button type="button" class="site-tile" data-toggle="redirectToggle" aria-pressed="false">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18v-5a4 4 0 0 1 4-4h12M15 4l5 5-5 5"/></svg>
+                        <span>Redirect</span>
+                    </button>
+                </div>
+                <div class="a-toggle">
+                    <input type="checkbox" id="grayscaleToggle" name="grayscaleToggle" hidden>
+                </div>
+                <div class="a-toggle">
+                    <input type="checkbox" id="accessDelayToggle" name="accessDelayToggle" hidden>
+                    <div class="site-control-details" id="accessDelayDetails" hidden>
+                        Delay opening YouTube by <input type="number" id="accessDelaySeconds" name="accessDelaySeconds" value="10" min="5" max="600" inputmode="numeric" aria-label="Delay seconds"> seconds
+                    </div>
+                </div>
+                <div class="a-toggle">
+                    <input type="checkbox" id="redirectToggle" name="redirectToggle" hidden>
+                    <div class="site-control-details" id="redirectDetails" hidden>
+                        <label for="redirectUrl">Redirect YouTube to</label>
+                        <input type="text" id="redirectUrl" name="redirectUrl" placeholder="/feed/subscriptions" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off">
+                        <div id="redirectAllPagesRow" hidden>
+                            <input type="checkbox" id="redirectAllPages" name="redirectAllPages">
+                            <label for="redirectAllPages">From every YouTube page, not just the home page</label>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="dropdown youtube">
@@ -80,7 +117,7 @@
                             </svg>
                         </div>
                         <p class="previews-text">Auto-playing previews</p>
-                        <p id="how-to-description" style="display: none;">Tap your account image > Settings > Account > untick 'Video previews'</p>
+                        <p id="how-to-description" style="display: none;">Tap your account image > Settings > General > untick 'Video previews'</p>
                     </div>
                     <div class="a-toggle platform-ipad-mac" id="hide-previews-not-mobile">
                         <div id="how-to-arrow-right-not-mobile" style="display: inline-block;">
@@ -94,11 +131,19 @@
                             </svg>
                         </div>
                         <p class="previews-text">Previews on hover</p>
-                        <p id="how-to-description-not-mobile" class="how-to-description" style="display: none;">Tap your account image > Settings > Playback and performance > toggle off 'Inline playback'</p>
+                        <p id="how-to-description-not-mobile" class="how-to-description" style="display: none;">Tap your account image > Settings > Playback and performance > toggle off 'Video previews'</p>
                     </div>
                     <div class="a-toggle">
                         <input type="checkbox" id="youtubeRecVidsToggle" name="youtubeRecVidsToggle">
                         <label for="youtubeRecVidsToggle">Recommended videos</label>
+                    </div>
+                    <div class="a-toggle">
+                        <input type="checkbox" id="youtubePlayablesToggle" name="youtubePlayablesToggle">
+                        <label for="youtubePlayablesToggle">Playables</label>
+                    </div>
+                    <div class="a-toggle">
+                        <input type="checkbox" id="youtubeExploreTopicsToggle" name="youtubeExploreTopicsToggle">
+                        <label for="youtubeExploreTopicsToggle">Explore more topics</label>
                     </div>
                 </div>
                 <div class="toggle-group hide-checkboxes">
