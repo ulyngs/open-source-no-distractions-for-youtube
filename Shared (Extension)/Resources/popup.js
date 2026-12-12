@@ -7,68 +7,6 @@ document.addEventListener('DOMContentLoaded', function() {
     let isSelectionModeActive = false;
     const currentSiteIdentifier = "youtube";
 
-    const SUNSET_OPENS_AFTER_DISMISS = 25;
-
-    let opensCount = localStorage.getItem('opensCount');
-    opensCount = opensCount ? parseInt(opensCount, 10) + 1 : 1;
-    localStorage.setItem('opensCount', String(opensCount));
-
-    function shouldShowSunsetBanner() {
-        const version = browser.runtime.getManifest().version;
-        const lastVersion = localStorage.getItem('sunsetBannerVersion');
-        if (lastVersion !== version) {
-            return true;
-        }
-        const dismissRaw = localStorage.getItem('sunsetDismissedAtOpen');
-        const dismissedAt = dismissRaw ? parseInt(dismissRaw, 10) : null;
-        if (dismissedAt === null) {
-            return true;
-        }
-        const sinceDismiss = opensCount - dismissedAt;
-        return sinceDismiss >= SUNSET_OPENS_AFTER_DISMISS && sinceDismiss % SUNSET_OPENS_AFTER_DISMISS === 0;
-    }
-
-    function showSunsetBanner() {
-        const banner = document.getElementById('sunsetBanner');
-        if (!banner) return;
-        const version = browser.runtime.getManifest().version;
-        const lastVersion = localStorage.getItem('sunsetBannerVersion');
-        if (lastVersion !== version) {
-            localStorage.removeItem('sunsetDismissedAtOpen');
-        }
-        banner.style.display = 'block';
-    }
-
-    if (shouldShowSunsetBanner()) {
-        showSunsetBanner();
-    }
-
-    document.getElementById('sunsetDismissButton').addEventListener('click', function() {
-        localStorage.setItem('sunsetDismissedAtOpen', String(opensCount));
-        localStorage.setItem('sunsetBannerVersion', browser.runtime.getManifest().version);
-        const banner = document.getElementById('sunsetBanner');
-        if (banner) {
-            banner.style.display = 'none';
-        }
-    });
-
-    const reddFocusAppId = '1660218371';
-    function getReddFocusAppStoreUrl() {
-        const isMac = /Macintosh|MacIntel|Mac OS X/i.test(navigator.userAgent);
-        if (isMac) {
-            return 'macappstore://apps.apple.com/app/id' + reddFocusAppId;
-        }
-        return 'https://apps.apple.com/app/id' + reddFocusAppId;
-    }
-    const reddFocusLink = document.getElementById('sunsetReddFocusLink');
-    if (reddFocusLink) {
-        reddFocusLink.href = getReddFocusAppStoreUrl();
-        reddFocusLink.addEventListener('click', function(e) {
-            e.preventDefault();
-            browser.tabs.create({ url: getReddFocusAppStoreUrl() });
-        });
-    }
-
     browser.storage.sync.get("addFriction", function(result) {
         var frictionToggle = document.getElementById("frictionToggle");
         var frictionCustomisationArrow = document.getElementById("frictionCustomisationArrow");
