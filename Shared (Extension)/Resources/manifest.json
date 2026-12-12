@@ -4,7 +4,7 @@
 
     "name": "'No Distractions' for YouTube",
     "description": "Hide distractions. Show hidden elements when you need them. Store your personal preferences.",
-    "version": "4.10",
+    "version": "5.0",
 
     "icons": {
         "48":  "images/icon-resized-48.png",
@@ -18,8 +18,10 @@
         "css": [ "style.css" ],
         "js": [ "content.js" ],
         "matches": [ "*://www.youtube.com/*", "*://m.youtube.com/*" ],
-        "run_at": "document_end"
+        "run_at": "document_start"
     }],
+
+    "web_accessible_resources": [ "images/calm.svg" ],
 
     "browser_action": {
         "default_popup": "popup.html",

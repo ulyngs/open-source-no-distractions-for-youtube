@@ -5,7 +5,7 @@
     window.hasRun = true;
 
     const platformsWeTarget = ["youtube"];
-    const elementsThatCanBeHidden = ["youtubeSearch", "youtubeSearchPredict", "youtubeRecVids", "youtubeThumbnails", "youtubeNotifications", "youtubeProfileImg",
+    const elementsThatCanBeHidden = ["youtubeSearch", "youtubeSearchPredict", "youtubeRecVids", "youtubePlayables", "youtubeExploreTopics", "youtubeThumbnails", "youtubeNotifications", "youtubeProfileImg",
                                      "youtubeShorts", "youtubeSubscriptions", "youtubeYou", "youtubeHistory", "youtubeExplore", "youtubeMore",
                                      "youtubeRelated", "youtubeComments", "youtubeViews", "youtubeLikes", "youtubeSubscribers"];
     
@@ -13,23 +13,27 @@
     const cssSelectors = {
         // YouTube
         youtubeSearchCssOn: '',
-        youtubeSearchCssOff: '#center > yt-searchbox.ytSearchboxComponentHost.ytSearchboxComponentDesktop.ytd-masthead, ytd-searchbox { display: none; } /* m.youtube.com */ button.icon-button.topbar-menu-button-avatar-button[aria-label="Search YouTube"] { display: none !important; }',
+        youtubeSearchCssOff: '#center > yt-searchbox.ytSearchboxComponentHost.ytSearchboxComponentDesktop.ytd-masthead, ytd-searchbox, #voice-search-button { display: none; } /* m.youtube.com */ button.icon-button.topbar-menu-button-avatar-button[aria-label="Search YouTube"], button.topbar-button-search-button, ytm-search-bar-entry-point-view-model { display: none !important; }',
         youtubeSearchPredictCssOn: '',
         youtubeSearchPredictCssOff: 'div[role="listbox"].ytSearchboxComponentSuggestionsContainer, div.gstl_50 { display: none !important; }',
         youtubeRecVidsCssOn: 'ytd-browse[page-subtype="home"] { visibility: visible !important; } div[tab-identifier="FEwhat_to_watch"] { visibility: visible !important; }',
         youtubeRecVidsCssOff: 'ytd-browse[page-subtype="home"] { display: none; } div[tab-identifier="FEwhat_to_watch"] { display: none !important; }',
+        youtubePlayablesCssOn: '',
+        youtubePlayablesCssOff: 'ytd-rich-section-renderer:has(ytd-mini-game-card-view-model) { display: none !important; }',
+        youtubeExploreTopicsCssOn: '',
+        youtubeExploreTopicsCssOff: 'ytd-rich-section-renderer:has(ytd-chips-shelf-with-video-shelf-renderer) { display: none !important; }',
         youtubeThumbnailsCssOn: 'yt-thumbnail-view-model, ytd-thumbnail, ytd-playlist-thumbnail, yt-collection-thumbnail-view-model, a.yt-lockup-view-model-wiz__content-image, ytd-rich-item-renderer:has(.ytwTopLandscapeImageLayoutViewModelHostIsClickableAdComponent){ display: block !important; } ytd-thumbnail img, ytd-playlist-thumbnail img { filter: none; } /* mobile */ .media-item-thumbnail-container, .video-thumbnail-img { display: block !important; filter: none; } .reel-shelf-items ytm-reel-item-renderer, .reel-shelf-items .reel-item-endpoint, .video-thumbnail-container-vertical { height: auto !important; }',
-        youtubeThumbnailsCssOff: '.yt-lockup-view-model__content-image, yt-thumbnail-view-model, ytd-thumbnail, ytd-playlist-thumbnail, yt-collection-thumbnail-view-model, a.yt-lockup-view-model-wiz__content-image, ytd-rich-item-renderer:has(.ytwTopLandscapeImageLayoutViewModelHostIsClickableAdComponent), #masthead-ad { display: none !important; } /* mobile */ .media-item-thumbnail-container, .video-thumbnail-img { display: none !important; } .reel-shelf-items ytm-reel-item-renderer, .reel-shelf-items .reel-item-endpoint, .video-thumbnail-container-vertical { height: 100px !important; }',
-        youtubeThumbnailsCssBlur: 'yt-thumbnail-view-model img, ytd-thumbnail img, ytd-playlist-thumbnail img, .yt-thumbnail-view-model__image img, ytd-rich-item-renderer:has(.ytwTopLandscapeImageLayoutViewModelHostIsClickableAdComponent) img { filter: blur(7px) !important; } /* mobile */ .media-item-thumbnail-container, .video-thumbnail-img, #masthead-ad #video-container, #masthead-ad ytd-video-masthead-ad-advertiser-info-renderer { filter: blur(7px); } ytd-thumbnail, ytd-playlist-thumbnail, ytd-rich-item-renderer:has(.ytwTopLandscapeImageLayoutViewModelHostIsClickableAdComponent) { display: block !important; } /* Ensure container is visible for blur */',
-        youtubeThumbnailsCssBlack: 'yt-thumbnail-view-model img, ytd-thumbnail img, ytd-playlist-thumbnail img, .yt-thumbnail-view-model__image img, ytd-rich-item-renderer:has(.ytwTopLandscapeImageLayoutViewModelHostIsClickableAdComponent) img { filter: brightness(0) !important; } /* mobile */ .media-item-thumbnail-container, .video-thumbnail-img, #masthead-ad #video-container, #masthead-ad ytd-video-masthead-ad-advertiser-info-renderer { filter: brightness(0); } ytd-thumbnail, ytd-playlist-thumbnail, ytd-rich-item-renderer:has(.ytwTopLandscapeImageLayoutViewModelHostIsClickableAdComponent) { display: block !important; } /* Ensure container is visible for black */',
+        youtubeThumbnailsCssOff: '.yt-lockup-view-model__content-image, yt-thumbnail-view-model, ytd-thumbnail, ytd-playlist-thumbnail, yt-collection-thumbnail-view-model, a.yt-lockup-view-model-wiz__content-image, ytd-rich-item-renderer:has(.ytwTopLandscapeImageLayoutViewModelHostIsClickableAdComponent), #masthead-ad, .ytMiniGameCardViewModelCinematicBackgroundWrapper { display: none !important; } /* mobile */ .media-item-thumbnail-container, .video-thumbnail-img { display: none !important; } .reel-shelf-items ytm-reel-item-renderer, .reel-shelf-items .reel-item-endpoint, .video-thumbnail-container-vertical { height: 100px !important; }',
+        youtubeThumbnailsCssBlur: 'yt-thumbnail-view-model img, ytd-thumbnail img, ytd-playlist-thumbnail img, .yt-thumbnail-view-model__image img, ytd-rich-item-renderer:has(.ytwTopLandscapeImageLayoutViewModelHostIsClickableAdComponent) img, .ytMiniGameCardViewModelThumbnailImage, .ytMiniGameCardViewModelBackgroundBlur { filter: blur(7px) !important; } /* mobile */ .media-item-thumbnail-container, .video-thumbnail-img, #masthead-ad #video-container, #masthead-ad ytd-video-masthead-ad-advertiser-info-renderer { filter: blur(7px); } ytd-thumbnail, ytd-playlist-thumbnail, ytd-rich-item-renderer:has(.ytwTopLandscapeImageLayoutViewModelHostIsClickableAdComponent) { display: block !important; } /* Ensure container is visible for blur */',
+        youtubeThumbnailsCssBlack: 'yt-thumbnail-view-model img, ytd-thumbnail img, ytd-playlist-thumbnail img, .yt-thumbnail-view-model__image img, ytd-rich-item-renderer:has(.ytwTopLandscapeImageLayoutViewModelHostIsClickableAdComponent) img, .ytMiniGameCardViewModelThumbnailImage, .ytMiniGameCardViewModelBackgroundBlur { filter: brightness(0) !important; } /* mobile */ .media-item-thumbnail-container, .video-thumbnail-img, #masthead-ad #video-container, #masthead-ad ytd-video-masthead-ad-advertiser-info-renderer { filter: brightness(0); } ytd-thumbnail, ytd-playlist-thumbnail, ytd-rich-item-renderer:has(.ytwTopLandscapeImageLayoutViewModelHostIsClickableAdComponent) { display: block !important; } /* Ensure container is visible for black */',
         youtubeNotificationsCssOn: 'ytd-notification-topbar-button-renderer.ytd-masthead { display: inline-flex !important; } ytd-notification-topbar-button-renderer.ytd-masthead .yt-spec-icon-badge-shape__badge { display: inline-flex; }',
         youtubeNotificationsCssOff: 'ytd-notification-topbar-button-renderer.ytd-masthead { display: none !important; }',
         youtubeProfileImgCssOn: '',
-        youtubeProfileImgCssOff: '.yt-lockup-metadata-view-model__avatar, #avatar-link, #avatar-container, #avatar, .yt-lockup-metadata-view-model-wiz--standard .yt-lockup-metadata-view-model-wiz__avatar {display: none !important; visibility: hidden;} .channel-thumbnail-icon, #channel-thumbnail, #avatar-section, #author-thumbnail, ytm-comments-entry-point-teaser-renderer img.ytm-comments-entry-point-teaser-avatar, ytm-profile-icon.slim-owner-profile-icon, ytm-profile-icon.comment-icon {display: none;}  #creator-thumbnail, #expander.ytd-comment-replies-renderer .dot.ytd-comment-replies-renderer, ytm-channel-thumbnail-with-link-renderer {display: none !important;} .ytp-ce-element.ytp-ce-channel .ytp-ce-expanding-image { display: none !important; visibility: hidden !important; } ytd-rich-item-renderer .ytSpecAvatarShapeHost.ytSpecAvatarShapeButton.ytSpecAvatarShapeTappable, .ytSpecAvatarShapeHost[role="button"][aria-label^="Go to channel"] { display: none !important; visibility: hidden; } ytd-guide-entry-renderer yt-img-shadow, yt-decorated-avatar-view-model.ytPageHeaderViewModelHeadlineImage, pivot-button-view-model.ytwPivotButtonViewModelHost { display: none !important; visibility: hidden; }',
+        youtubeProfileImgCssOff: '.yt-lockup-metadata-view-model__avatar, #avatar-link, #avatar-container, #avatar, .yt-lockup-metadata-view-model-wiz--standard .yt-lockup-metadata-view-model-wiz__avatar {display: none !important; visibility: hidden;} .channel-thumbnail-icon, #channel-thumbnail, #avatar-section, #author-thumbnail, ytm-comments-entry-point-teaser-renderer img.ytm-comments-entry-point-teaser-avatar, ytm-profile-icon.slim-owner-profile-icon, ytm-profile-icon.comment-icon {display: none;}  #creator-thumbnail, #expander.ytd-comment-replies-renderer .dot.ytd-comment-replies-renderer, ytm-channel-thumbnail-with-link-renderer, ytw-channel-thumbnail-with-link-renderer, yt-channel-bar-header-view-model .ytChannelBarHeaderViewModelAvatar, comments-entry-point-teaser-view-model avatar-view-model {display: none !important;} .ytp-ce-element.ytp-ce-channel .ytp-ce-expanding-image { display: none !important; visibility: hidden !important; } ytd-rich-item-renderer .ytSpecAvatarShapeHost.ytSpecAvatarShapeButton.ytSpecAvatarShapeTappable, .ytSpecAvatarShapeHost[role="button"][aria-label^="Go to channel"] { display: none !important; visibility: hidden; } ytd-guide-entry-renderer yt-img-shadow, yt-decorated-avatar-view-model.ytPageHeaderViewModelHeadlineImage, pivot-button-view-model.ytwPivotButtonViewModelHost { display: none !important; visibility: hidden; }',
         youtubeShortsCssOn: '',
-        youtubeShortsCssOff: 'ytd-mini-guide-entry-renderer:has(a[href="/shorts/"]), #endpoint.yt-simple-endpoint.ytd-guide-entry-renderer[title="Shorts"],ytd-mini-guide-entry-renderer[aria-label="Shorts"], ytd-reel-shelf-renderer, ytd-rich-shelf-renderer[is-shorts], ytm-rich-section-renderer:has(ytm-shorts-lockup-view-model) { display: none; } ytm-pivot-bar-renderer[role="tablist"] ytm-pivot-bar-item-renderer:nth-child(2), ytm-reel-shelf-renderer, ytd-video-renderer:has(ytd-thumbnail-overlay-time-status-renderer[overlay-style="SHORTS"]), ytm-video-with-context-renderer:has(ytm-thumbnail-overlay-time-status-renderer[data-style="SHORTS"]), grid-shelf-view-model:has(ytm-shorts-lockup-view-model) { display: none !important; }',
-        youtubeSubscriptionsCssOn: 'ytd-guide-section-renderer:has(a[href="/feed/channels"]), ytd-guide-section-renderer:has(a[href="/feed/subscriptions"]) { display: block !important; } ytd-mini-guide-entry-renderer:has(a[href="/feed/subscriptions"]) { display: flex !important; } ytm-pivot-bar-renderer[role="tablist"] ytm-pivot-bar-item-renderer:nth-child(3) { display: flex !important; }',
-        youtubeSubscriptionsCssOff: 'ytd-guide-section-renderer:has(a[href="/feed/channels"]), ytd-guide-section-renderer:has(a[href="/feed/subscriptions"]) { display: none !important; } ytd-mini-guide-entry-renderer:has(a[href="/feed/subscriptions"]) { display: none !important; } ytm-pivot-bar-renderer[role="tablist"] ytm-pivot-bar-item-renderer:nth-child(3) { display: none !important; }',
+        youtubeShortsCssOff: 'ytd-mini-guide-entry-renderer:has(a[href="/shorts/"]), #endpoint.yt-simple-endpoint.ytd-guide-entry-renderer[title="Shorts"],ytd-mini-guide-entry-renderer[aria-label="Shorts"], ytd-reel-shelf-renderer, ytd-rich-shelf-renderer[is-shorts], ytm-rich-section-renderer:has(ytm-shorts-lockup-view-model) { display: none; } ytm-pivot-bar-item-renderer:has(.pivot-shorts), ytm-reel-shelf-renderer, ytd-video-renderer:has(ytd-thumbnail-overlay-time-status-renderer[overlay-style="SHORTS"]), ytm-video-with-context-renderer:has(ytm-thumbnail-overlay-time-status-renderer[data-style="SHORTS"]), grid-shelf-view-model:has(ytm-shorts-lockup-view-model) { display: none !important; }',
+        youtubeSubscriptionsCssOn: 'ytd-guide-section-renderer:has(a[href="/feed/channels"]), ytd-guide-section-renderer:has(a[href="/feed/subscriptions"]) { display: block !important; } ytd-guide-entry-renderer:has(> a[href="/feed/subscriptions"]) { display: block !important; } ytd-mini-guide-entry-renderer:has(a[href="/feed/subscriptions"]) { display: flex !important; } ytm-pivot-bar-item-renderer:has(.pivot-subs) { display: flex !important; }',
+        youtubeSubscriptionsCssOff: 'ytd-guide-section-renderer:has(a[href="/feed/channels"]), ytd-guide-section-renderer:has(a[href="/feed/subscriptions"]) { display: none !important; } /* logged out: Subscriptions shares a section with Home/Shorts/You */ ytd-guide-entry-renderer:has(> a[href="/feed/subscriptions"]) { display: none !important; } ytd-mini-guide-entry-renderer:has(a[href="/feed/subscriptions"]) { display: none !important; } ytm-pivot-bar-item-renderer:has(.pivot-subs) { display: none !important; }',
         youtubeYouCssOn: 'ytd-guide-section-renderer:has(a[href="/feed/you"]) { display: block !important; } ytd-mini-guide-entry-renderer:has(a[href="/feed/you"]) { display: flex !important; }',
         youtubeYouCssOff: 'ytd-guide-section-renderer:has(a[href="/feed/you"]) { display: none !important; } ytd-mini-guide-entry-renderer:has(a[href="/feed/you"]) { display: none !important; } /* m.youtube.com: hide You tab body only; nav You control stays outside this */ ytm-single-column-browse-results-renderer.modern-tabs .tab-content[tab-identifier="FElibrary"] { display: none !important; }',
         youtubeHistoryCssOn: '#endpoint[href="/feed/history"] { display: flex !important; }',
@@ -43,9 +47,9 @@
         youtubeCommentsCssOn: '',
         youtubeCommentsCssOff: '#comments { visibility: hidden !important; } #app ytm-comments-entry-point-header-renderer, ytm-item-section-renderer:has([aria-label="Comments"]) { display: none !important; } /* m.youtube.com reel action bar */ button-view-model.ytwReelActionBarViewModelHostMobileActionButton:has(button[aria-label*="comments"]) { display: none !important; }',
         youtubeViewsCssOn: '',
-        youtubeViewsCssOff: '/* watch page */ yt-content-metadata-view-model .yt-content-metadata-view-model__metadata-row:nth-child(2) span.yt-content-metadata-view-model__metadata-text:nth-child(1), yt-content-metadata-view-model .yt-content-metadata-view-model__metadata-row:nth-child(2) .yt-content-metadata-view-model__delimiter, #metadata-line.ytd-video-meta-block > .ytd-video-meta-block:first-of-type {display: none !important; } #metadata-line.ytd-video-meta-block>.ytd-video-meta-block:not(:first-of-type):before, #metadata-line.ytd-grid-video-renderer>.ytd-grid-video-renderer:not(:first-of-type):before { content: ""; margin: 0px; } /* video page */ #info > span:nth-child(1), #info > span:nth-child(2), #info-container > .ytd-watch-metadata > .yt-formatted-string:nth-of-type(1), #info-container > .ytd-watch-metadata > .yt-formatted-string:nth-of-type(2) { display: none; } /* channel page */ ytd-two-column-browse-results-renderer #metadata-line span.ytd-grid-video-renderer:first-of-type { display: none !important; } /* shorts */ .shortsLockupViewModelHostMetadataSubhead { display: none !important; } /* m.youtube.com */ ytm-badge-and-byline-renderer .ytm-badge-and-byline-item-byline:not(:first-of-type):not(:last-of-type), ytm-badge-and-byline-renderer .ytm-badge-and-byline-separator:not(:first-of-type) { display: none; } .slim-video-metadata-header .secondary-text .yt-core-attributed-string { display: none; } .YtmBadgeAndBylineRendererItemByline:has([aria-label*="views"]), .YtmBadgeAndBylineRendererSeparator:has(+ .YtmBadgeAndBylineRendererItemByline [aria-label*="views"]) { display: none !important; } .YtmCompactMediaItemStats:has([aria-label*="views"]) { display: none !important; } .YtmCompactMediaItemStats:has([aria-label*="views"]) + .YtmCompactMediaItemStats::before { display: none !important; } /* related sidebar: views + bullet only (metadata text immediately before •) */ #related span.ytContentMetadataViewModelMetadataText:has(+ span.ytContentMetadataViewModelDelimiter), #related span.ytContentMetadataViewModelMetadataText + span.ytContentMetadataViewModelDelimiter { display: none !important; } /* ytContentMetadataViewModelMetadataRow: views + • (same pattern as related sidebar) */ div.ytContentMetadataViewModelMetadataRow > span.ytContentMetadataViewModelMetadataText:has(+ span.ytContentMetadataViewModelDelimiter), div.ytContentMetadataViewModelMetadataRow > span.ytContentMetadataViewModelMetadataText + span.ytContentMetadataViewModelDelimiter { display: none !important; } /* m.youtube.com factoid views chip */ ytm-factoid-renderer:has(.ytmFactoidRendererFactoid[aria-label*="views"]) { display: none !important; }',
+        youtubeViewsCssOff: '/* watch page */ yt-content-metadata-view-model .yt-content-metadata-view-model__metadata-row:nth-child(2) span.yt-content-metadata-view-model__metadata-text:nth-child(1), yt-content-metadata-view-model .yt-content-metadata-view-model__metadata-row:nth-child(2) .yt-content-metadata-view-model__delimiter, #metadata-line.ytd-video-meta-block > .ytd-video-meta-block:first-of-type {display: none !important; } #metadata-line.ytd-video-meta-block>.ytd-video-meta-block:not(:first-of-type):before, #metadata-line.ytd-grid-video-renderer>.ytd-grid-video-renderer:not(:first-of-type):before { content: ""; margin: 0px; } /* video page */ #info > span:nth-child(1), #info > span:nth-child(2), #info-container > .ytd-watch-metadata > .yt-formatted-string:nth-of-type(1), #info-container > .ytd-watch-metadata > .yt-formatted-string:nth-of-type(2) { display: none; } /* video page, 2026: view count in the info line above the description */ ytd-watch-info-text #view-count { display: none !important; } /* channel page */ ytd-two-column-browse-results-renderer #metadata-line span.ytd-grid-video-renderer:first-of-type { display: none !important; } /* shorts */ .shortsLockupViewModelHostMetadataSubhead { display: none !important; } /* m.youtube.com */ ytm-badge-and-byline-renderer .ytm-badge-and-byline-item-byline:not(:first-of-type):not(:last-of-type), ytm-badge-and-byline-renderer .ytm-badge-and-byline-separator:not(:first-of-type) { display: none; } .slim-video-metadata-header .secondary-text .yt-core-attributed-string { display: none; } .YtmBadgeAndBylineRendererItemByline:has([aria-label*="views"]), .YtmBadgeAndBylineRendererSeparator:has(+ .YtmBadgeAndBylineRendererItemByline [aria-label*="views"]) { display: none !important; } .YtmCompactMediaItemStats:has([aria-label*="views"]) { display: none !important; } .YtmCompactMediaItemStats:has([aria-label*="views"]) + .YtmCompactMediaItemStats::before { display: none !important; } /* related sidebar: views + bullet only (metadata text immediately before •) */ #related span.ytContentMetadataViewModelMetadataText:has(+ span.ytContentMetadataViewModelDelimiter), #related span.ytContentMetadataViewModelMetadataText + span.ytContentMetadataViewModelDelimiter { display: none !important; } /* ytContentMetadataViewModelMetadataRow: views + • (same pattern as related sidebar) */ div.ytContentMetadataViewModelMetadataRow > span.ytContentMetadataViewModelMetadataText:has(+ span.ytContentMetadataViewModelDelimiter), div.ytContentMetadataViewModelMetadataRow > span.ytContentMetadataViewModelMetadataText + span.ytContentMetadataViewModelDelimiter { display: none !important; } /* m.youtube.com, 2026: byline classes start with lower-case ytm; watch-page subtitle line */ .ytmBadgeAndBylineRendererItemByline:has([aria-label*="views"]), .ytmBadgeAndBylineRendererSeparator:has(+ .ytmBadgeAndBylineRendererItemByline [aria-label*="views"]), yt-video-subtitle-view-model .ytVideoSubtitleViewModelSubstring[aria-label*="views"] { display: none !important; } /* m.youtube.com factoid views chip */ ytm-factoid-renderer:has(.ytmFactoidRendererFactoid[aria-label*="views"]) { display: none !important; }',
         youtubeLikesCssOn: '',
-        youtubeLikesCssOff: 'ytd-watch-metadata #top-level-buttons-computed like-button-view-model .yt-spec-button-shape-next__button-text-content, ytd-watch-metadata #top-level-buttons-computed like-button-view-model .ytSpecButtonShapeNextButtonTextContent { display: none !important; } /* m.youtube.com */ ytm-slim-video-metadata-section-renderer like-button-view-model .yt-spec-button-shape-next__button-text-content, ytm-slim-video-metadata-section-renderer like-button-view-model .ytSpecButtonShapeNextButtonTextContent { display: none !important; } like-button-view-model .ytSpecButtonShapeWithLabelLabel { display: none !important; } ytm-sentiment-factoid-renderer { display: none !important; }',
+        youtubeLikesCssOff: 'ytd-watch-metadata #top-level-buttons-computed like-button-view-model .yt-spec-button-shape-next__button-text-content, ytd-watch-metadata #top-level-buttons-computed like-button-view-model .ytSpecButtonShapeNextButtonTextContent { display: none !important; } /* m.youtube.com */ ytm-slim-video-metadata-section-renderer like-button-view-model .yt-spec-button-shape-next__button-text-content, ytm-slim-video-metadata-section-renderer like-button-view-model .ytSpecButtonShapeNextButtonTextContent { display: none !important; } like-button-view-model .ytSpecButtonShapeWithLabelLabel { display: none !important; } ytm-sentiment-factoid-renderer { display: none !important; } /* m.youtube.com, 2026: watch-page subtitle line */ yt-video-subtitle-view-model .ytVideoSubtitleViewModelSubstring[aria-label*="likes"] { display: none !important; }',
         youtubeSubscribersCssOn: '',
         youtubeSubscribersCssOff: '#owner-sub-count, #subscriber-count { display: none !important; } /* m.youtube.com */ .slim-owner-icon-and-title .subhead .yt-core-attributed-string { display: none !important; } /* channel page metadata row */ span.ytContentMetadataViewModelMetadataText[aria-label*="subscriber"], span.ytContentMetadataViewModelMetadataText[aria-label*="subscriber"] + span.ytContentMetadataViewModelDelimiter, span.ytContentMetadataViewModelDelimiter:has(+ span.ytContentMetadataViewModelMetadataText[aria-label*="subscriber"]) { display: none !important; }',
 
@@ -140,11 +144,13 @@
 
     function createStyleElement(some_style_id, some_css) {
         const elementToHide = some_style_id.replace("Style", "");
-        const dom = (elementToHide in shadowSelectors) ? document.querySelector(shadowSelectors[elementToHide]).shadowRoot : document.head;
+        const inShadow = elementToHide in shadowSelectors;
+        const dom = inShadow ? document.querySelector(shadowSelectors[elementToHide]).shadowRoot : document;
         if (!dom.querySelector("#" + some_style_id)) {
             var styleElement = document.createElement("style");
             styleElement.id = some_style_id;
-            dom.appendChild(styleElement).innerHTML = some_css;
+            // The script runs at document_start, when <head> may not exist yet
+            (inShadow ? dom : (document.head || document.documentElement)).appendChild(styleElement).innerHTML = some_css;
         } else {
             dom.querySelector("#" + some_style_id).innerHTML = some_css;
         }
@@ -376,6 +382,7 @@
     function startSelecting() {
         if (isSelecting) return;
         isSelecting = true;
+        refreshGrayscaleFilter();
         createHighlightOverlay();
         createSelectorDisplay();
         createFeedbackContainer();
@@ -399,6 +406,7 @@
         if (selectorDisplay) selectorDisplay.remove();
         feedbackContainer = highlightOverlay = selectorDisplay = currentHighlightedElement = null;
         sessionHiddenSelectors = [];
+        refreshGrayscaleFilter();
         if (cancelled) {
             browser.runtime.sendMessage({ method: "selectionCanceled" });
         }
@@ -501,6 +509,245 @@
         createStyleElement(styleId, css);
     }
 
+
+    /***************
+    ** GREYSCALE **
+    ***************/
+    // A filter on <html> greys the whole page. It pauses while our own
+    // in-page UI (the element picker, the delay screen) is showing.
+    let grayscaleOn = false;
+
+    function refreshGrayscaleFilter() {
+        const paused = isSelecting || accessDelayActive;
+        document.documentElement.classList.toggle('nodistractions-grayscale', grayscaleOn && !paused);
+    }
+
+    function applyGrayscaleStyle(enabled) {
+        createStyleElement('siteGrayscaleStyle', 'html.nodistractions-grayscale { -webkit-filter: grayscale(100%) !important; filter: grayscale(100%) !important; }');
+        grayscaleOn = !!enabled;
+        refreshGrayscaleFilter();
+    }
+
+    /***********
+    ** DELAY **
+    ***********/
+    // A full-page countdown shown when YouTube is opened.
+    const ACCESS_DELAY_OVERLAY_ID = 'nodistractions-access-delay';
+    let accessDelayActive = false;
+    let accessDelayTimerId = null;
+
+    function ensureAccessDelayCssInjected() {
+        createStyleElement('accessDelayStyle', `
+            html.nodistractions-access-delaying,
+            html.nodistractions-access-delaying body {
+                overflow: hidden !important;
+            }
+            #${ACCESS_DELAY_OVERLAY_ID} {
+                position: fixed !important;
+                inset: 0 !important;
+                width: 100vw !important;
+                height: 100vh !important;
+                height: 100dvh !important;
+                z-index: 2147483647 !important;
+                pointer-events: auto !important;
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                justify-content: center !important;
+                box-sizing: border-box !important;
+                margin: 0 !important;
+                padding: 24px !important;
+                background: #F5F5F5 !important;
+                color: #333333 !important;
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+                text-align: center !important;
+                opacity: 0;
+                transition: opacity 0.35s ease-in-out;
+            }
+            #${ACCESS_DELAY_OVERLAY_ID}.show {
+                opacity: 1;
+            }
+            #${ACCESS_DELAY_OVERLAY_ID} .nodistractions-access-delay-message {
+                margin: 20px auto 10px auto !important;
+                width: min(92vw, 84rem) !important;
+                box-sizing: border-box !important;
+                color: #333333 !important;
+                font-size: clamp(2.25rem, 6.5vw, 3.5rem) !important;
+                font-style: italic !important;
+                font-weight: 400 !important;
+                line-height: 140% !important;
+                white-space: pre-wrap !important;
+                overflow-wrap: break-word !important;
+            }
+            #${ACCESS_DELAY_OVERLAY_ID} img {
+                width: min(40vw, 180px) !important;
+                height: auto !important;
+                margin: 40px 0 !important;
+                animation: nodistractions-access-breathe 6s ease-in-out infinite;
+            }
+            #${ACCESS_DELAY_OVERLAY_ID} .nodistractions-access-delay-time {
+                margin: 0 !important;
+                color: gray !important;
+                font-size: 2rem !important;
+                font-weight: 600 !important;
+                line-height: 1.2 !important;
+            }
+            @keyframes nodistractions-access-breathe {
+                0%, 100% { transform: scale(1); }
+                50% { transform: scale(1.1); }
+            }
+            @media (prefers-color-scheme: dark) {
+                #${ACCESS_DELAY_OVERLAY_ID} {
+                    background: #1e1e1e !important;
+                    color: #e0e0e0 !important;
+                }
+                #${ACCESS_DELAY_OVERLAY_ID} .nodistractions-access-delay-message {
+                    color: #e0e0e0 !important;
+                }
+            }
+        `);
+    }
+
+    function endAccessDelayGate() {
+        if (accessDelayTimerId) {
+            clearInterval(accessDelayTimerId);
+            accessDelayTimerId = null;
+        }
+        accessDelayActive = false;
+        document.documentElement.classList.remove('nodistractions-access-delaying');
+        const overlay = document.getElementById(ACCESS_DELAY_OVERLAY_ID);
+        if (overlay) overlay.remove();
+        refreshGrayscaleFilter();
+    }
+
+    function startAccessDelayGate(seconds, message) {
+        if (accessDelayActive) return;
+        const countdownSeconds = Math.max(5, Math.min(600, parseInt(seconds, 10) || 10));
+        const trimmed = typeof message === 'string' ? message.trim() : '';
+        accessDelayActive = true;
+        ensureAccessDelayCssInjected();
+        document.documentElement.classList.add('nodistractions-access-delaying');
+        refreshGrayscaleFilter();
+
+        const overlay = document.createElement('div');
+        overlay.id = ACCESS_DELAY_OVERLAY_ID;
+        overlay.setAttribute('role', 'dialog');
+        overlay.setAttribute('aria-live', 'polite');
+        overlay.setAttribute('aria-label', 'Opening site after a short delay');
+
+        const messageEl = document.createElement('p');
+        messageEl.className = 'nodistractions-access-delay-message';
+        messageEl.textContent = trimmed || "What's your intention?";
+
+        const img = document.createElement('img');
+        img.src = browser.runtime.getURL('images/calm.svg');
+        img.alt = '';
+        img.setAttribute('aria-hidden', 'true');
+
+        const timeEl = document.createElement('p');
+        timeEl.className = 'nodistractions-access-delay-time';
+        timeEl.textContent = String(countdownSeconds);
+
+        overlay.appendChild(messageEl);
+        overlay.appendChild(img);
+        overlay.appendChild(timeEl);
+        // Cover the page at once, even before <body> exists; move into <body> when it does.
+        (document.body || document.documentElement).appendChild(overlay);
+        if (!document.body) {
+            document.addEventListener('DOMContentLoaded', function() {
+                if (accessDelayActive && document.body && overlay.parentElement !== document.body) {
+                    document.body.appendChild(overlay);
+                }
+            }, { once: true });
+        }
+        requestAnimationFrame(function() {
+            overlay.classList.add('show');
+        });
+
+        let countdown = countdownSeconds;
+        accessDelayTimerId = setInterval(function() {
+            countdown -= 1;
+            if (countdown >= 0) {
+                timeEl.textContent = String(countdown);
+            } else {
+                endAccessDelayGate();
+            }
+        }, 1000);
+    }
+
+    // Set just before a redirect made from inside YouTube (tapping Home, say), so the
+    // page it lands on doesn't make someone already on YouTube wait again.
+    const SKIP_DELAY_ONCE_KEY = 'nodistractionsSkipDelayOnce';
+
+    function maybeStartAccessDelayFromStorage() {
+        try {
+            if (sessionStorage.getItem(SKIP_DELAY_ONCE_KEY)) {
+                sessionStorage.removeItem(SKIP_DELAY_ONCE_KEY);
+                return;
+            }
+        } catch (e) { /* storage unavailable: show the delay as usual */ }
+        const statusKey = `${currentSiteIdentifier}AccessDelayStatus`;
+        const secondsKey = `${currentSiteIdentifier}AccessDelaySeconds`;
+        browser.storage.sync.get([statusKey, secondsKey, 'waitText'], function(result) {
+            if (result[statusKey] !== true) return;
+            startAccessDelayGate(result[secondsKey], result.waitText);
+        });
+    }
+
+    /**************
+    ** REDIRECT **
+    **************/
+    const sameSiteHost = host => host.replace(/^(www|m)\./, '');
+
+    // A full URL, a path on YouTube (/feed/subscriptions), or a domain typed without https://
+    function resolveRedirectTarget(rawInput) {
+        const raw = (rawInput || '').trim();
+        if (!raw) return null;
+        try {
+            const url = new URL(/^(https?:\/\/|\/)/i.test(raw) ? raw : 'https://' + raw, window.location.origin);
+            if (!/^https?:$/.test(url.protocol)) return null;
+            // youtu.be sends you back to YouTube, which would redirect again, forever: go to the video here instead
+            if (/^(www\.)?youtu\.be$/i.test(url.hostname)) {
+                const id = url.pathname.slice(1);
+                return new URL(id ? '/watch?v=' + encodeURIComponent(id) : '/', window.location.origin);
+            }
+            // Stay on the address we are on (www. or m.), so YouTube doesn't bounce us between the two
+            if (sameSiteHost(url.hostname) === sameSiteHost(window.location.hostname)) {
+                url.protocol = window.location.protocol;
+                url.host = window.location.host;
+            }
+            return url;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    // Runs before Delay: a redirected page never shows the countdown.
+    // skipDelay: the address changed without a page load, so YouTube is already open.
+    function maybeRedirectFromStorage(skipDelay) {
+        const statusKey = `${currentSiteIdentifier}RedirectStatus`;
+        const urlKey = `${currentSiteIdentifier}RedirectUrl`;
+        const allPagesKey = `${currentSiteIdentifier}RedirectAllPages`;
+        const platformKey = `${currentSiteIdentifier}Status`;
+        browser.storage.sync.get([platformKey, statusKey, urlKey, allPagesKey], function(result) {
+            if (result[platformKey] === false) return; // main YouTube switch off
+            const target = result[statusKey] === true ? resolveRedirectTarget(result[urlKey]) : null;
+            const here = window.location;
+            const sameSite = !!target && target.host === here.host;
+            const alreadyThere = sameSite && target.pathname === here.pathname && target.search === here.search;
+            // A redirect to elsewhere on YouTube fires only from the home page, unless "every page" is ticked.
+            const appliesHere = !sameSite || here.pathname === '/' || result[allPagesKey] === true;
+            if (!target || alreadyThere || !appliesHere) {
+                if (!skipDelay) maybeStartAccessDelayFromStorage();
+                return;
+            }
+            if (skipDelay) {
+                try { sessionStorage.setItem(SKIP_DELAY_ONCE_KEY, '1'); } catch (e) { /* the delay just shows again */ }
+            }
+            window.location.replace(target.href);
+        });
+    }
+
     platformsWeTarget.forEach(function(platform) {
         if (window.location.hostname.includes(platform)) {
             var filteredElements = elementsThatCanBeHidden.filter(element => element.includes(platform));
@@ -510,6 +757,10 @@
                 filteredElements.forEach(function(item) {
                     var styleName = item + "Style";
                     var key = item + "Status";
+                    if (platformIsOn === false) {
+                        createStyleElement(styleName, cssSelectors[item + "CssOn"]);
+                        return;
+                    }
                     if (item === "youtubeThumbnails") {
                         browser.storage.sync.get(key, function(result) {
                             if (result[key] == undefined || result[key] === false) {
@@ -529,12 +780,24 @@
                     }
                 });
             });
+            // With the main YouTube switch off, nothing applies: no custom hiding, greyscale, delay or redirect
             const customStorageKey = `${platform}CustomHiddenElements`;
-            browser.storage.sync.get(customStorageKey, function(result) {
+            const grayscaleStatusKey = `${platform}GrayscaleStatus`;
+            browser.storage.sync.get([key, customStorageKey, grayscaleStatusKey], function(result) {
+                const platformIsOn = result[key] !== false;
                 let customSelectors = result[customStorageKey] || [];
-                if (!Array.isArray(customSelectors)) customSelectors = [];
+                if (!Array.isArray(customSelectors) || !platformIsOn) customSelectors = [];
                 applyCustomElementStyles(customSelectors);
+                applyGrayscaleStyle(platformIsOn && result[grayscaleStatusKey] === true);
             });
+            maybeRedirectFromStorage();
+            // YouTube changes page without reloading (a click on its logo, say), so check again when the address changes.
+            let lastHref = window.location.href;
+            setInterval(function() {
+                if (window.location.href === lastHref) return;
+                lastHref = window.location.href;
+                try { maybeRedirectFromStorage(true); } catch (e) { /* extension was reloaded */ }
+            }, 500);
         }
     });
 
@@ -564,7 +827,7 @@
             }
         } else if (message.method === "checkCustom" && message.selector) {
             const styleId = `customHidden_youtubeStyle`;
-            const styleElement = document.head.querySelector(`#${styleId}`);
+            const styleElement = document.getElementById(styleId);
             let isVisible = true;
             if (styleElement && styleElement.textContent.includes(`${message.selector} { display: none !important; }`)) {
                 isVisible = false;
@@ -582,7 +845,7 @@
                 createStyleElement(`customHidden_youtubeStyle`, css);
             });
         } else if (message.method === "change") {
-            const dom = (message.element in shadowSelectors) ? document.querySelector(shadowSelectors[message.element]).shadowRoot : document.head;
+            const dom = (message.element in shadowSelectors) ? document.querySelector(shadowSelectors[message.element]).shadowRoot : document;
             var currentStyle = dom.querySelector("#" + message.element + "Style");
             if (currentStyle == undefined) {
                 console.log("not on active tab");
@@ -592,25 +855,32 @@
                 currentStyle.innerHTML = cssSelectors[message.element + 'CssOn'];
             }
         } else if (message.method === "hideAll") {
-            const dom = (message.element in shadowSelectors) ? document.querySelector(shadowSelectors[message.element]).shadowRoot : document.head;
+            const dom = (message.element in shadowSelectors) ? document.querySelector(shadowSelectors[message.element]).shadowRoot : document;
             var currentStyle = dom.querySelector("#" + message.element + "Style");
             if (currentStyle) {
                 currentStyle.innerHTML = cssSelectors[message.element + 'CssOff'];
             }
         } else if (message.method === "showAll") {
-            const dom = (message.element in shadowSelectors) ? document.querySelector(shadowSelectors[message.element]).shadowRoot : document.head;
+            const dom = (message.element in shadowSelectors) ? document.querySelector(shadowSelectors[message.element]).shadowRoot : document;
             var currentStyle = dom.querySelector("#" + message.element + "Style");
             if (currentStyle) {
                 currentStyle.innerHTML = cssSelectors[message.element + 'CssOn'];
             }
         } else if (message.method === "changeMultiToggle") {
-            const dom = (message.element in shadowSelectors) ? document.querySelector(shadowSelectors[message.element]).shadowRoot : document.head;
+            const dom = (message.element in shadowSelectors) ? document.querySelector(shadowSelectors[message.element]).shadowRoot : document;
             var currentStyle = dom.querySelector("#" + message.element + "Style");
             if (currentStyle == undefined) {
                 console.log("not on active tab");
             } else {
                 currentStyle.innerHTML = cssSelectors[message.element + 'Css' + message.action];
             }
+        } else if (message.method === "checkGrayscale") {
+            sendResponse({ enabled: grayscaleOn });
+        } else if (message.method === "setGrayscale") {
+            applyGrayscaleStyle(message.enabled === true);
+        } else if (message.method === "accessDelayTurnedOff") {
+            // Delay switched off and saved while its countdown shows: open the page now.
+            if (accessDelayActive) endAccessDelayGate();
         } else if (message.method === "startSelecting") {
             startSelecting();
         } else if (message.method === "stopSelecting") {
