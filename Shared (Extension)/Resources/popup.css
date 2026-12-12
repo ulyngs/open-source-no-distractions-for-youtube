@@ -506,79 +506,6 @@ footer .toggle-group {
     margin-top: 2px;
 }
 
-#sunsetBanner {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: hidden;
-}
-
-.sunset-banner {
-    width: 100%;
-    max-width: 100%;
-    margin-bottom: 1em;
-    text-align: center;
-}
-
-.sunset-banner p {
-    font-size: 0.85em;
-    font-weight: 500;
-    line-height: 1.35;
-    margin: 0 0 0.45em;
-    overflow-wrap: break-word;
-    word-wrap: break-word;
-    hyphens: auto;
-}
-
-.sunset-banner-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 0.35em;
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-}
-
-.sunset-banner-btn {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    padding: 6px 12px;
-    font-size: 0.85em;
-    font-weight: 500;
-    font-family: inherit;
-    line-height: 1.25;
-    border-radius: 6px;
-    border: none;
-    cursor: pointer;
-    text-align: center;
-    text-decoration: none;
-    white-space: normal;
-    overflow-wrap: break-word;
-    transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-a.sunset-banner-btn-primary,
-a.sunset-banner-btn-primary:link,
-a.sunset-banner-btn-primary:visited,
-a.sunset-banner-btn-primary:hover {
-    background-color: #1a1a1a;
-    color: #ffffff;
-}
-
-a.sunset-banner-btn-primary:hover {
-    background-color: #2d2d2d;
-}
-
-#sunsetDismissButton.sunset-banner-btn {
-    background-color: rgb(228, 228, 231);
-    color: rgb(24, 24, 27);
-}
-
-#sunsetDismissButton.sunset-banner-btn:hover {
-    background-color: rgb(212, 212, 216);
-}
-
 @media (prefers-color-scheme: dark) {
     /* Dark Mode styles go here. */
     .colored-font {
@@ -594,21 +521,6 @@ a.sunset-banner-btn-primary:hover {
         color: gray;
     }
 
-    a.sunset-banner-btn-primary,
-    a.sunset-banner-btn-primary:link,
-    a.sunset-banner-btn-primary:visited,
-    a.sunset-banner-btn-primary:hover {
-        color: #ffffff;
-    }
-
-    #sunsetDismissButton.sunset-banner-btn {
-        background-color: rgb(63, 63, 70);
-        color: rgb(250, 250, 250);
-    }
-
-    #sunsetDismissButton.sunset-banner-btn:hover {
-        background-color: rgb(82, 82, 91);
-    }
     #sites-arrow path {
         fill: rgb(194, 194, 194);
     }
@@ -672,75 +584,78 @@ p.how-to-description {
 }
 
 /******* HIDE IRRELEVANT TOGGLES ******/
-/* iPhone */
-@media only screen and (max-device-width: 768px) {
-    footer .footer-bottom-row {
-        padding: 10px;
-    }
-    
-    .multi-state-checkbox[data-state="Black"]::after {
-        content: '';
-        position: absolute;
-        top: 0px !important;
-        left: 0px !important;
-        width: 15px;
-        height: 16px;
-        background-color: black;
-    }
+/* iPhone (platform.js sets the class; an iPad mini is narrower than 768pt, so screen width can't tell) */
+html.is-iphone footer .footer-bottom-row {
+    padding: 10px;
+}
 
-    .platform-ipad-mac {
-        display: none;
-    }
+html.is-iphone .multi-state-checkbox[data-state="Black"]::after {
+    content: '';
+    position: absolute;
+    top: 0px !important;
+    left: 0px !important;
+    width: 15px;
+    height: 16px;
+    background-color: black;
+}
 
-    .multi-state-checkbox[data-state="Blur"]::after,
-    .multi-state-checkbox[data-state="Black"]::after {
-        top: -2px;
-        left: -3px;
-    }
+html.is-iphone .platform-ipad-mac {
+    display: none;
+}
 
-    body {
-        width: 100%;
-        max-width: 100%;
-        overflow-x: hidden;
-    }
-    #delay-content {
-        margin: auto;
-        width: 50%;
-    }
-    #delay-content img {
-        width: 60% !important;
-        margin-bottom: 10px !important;
-    }
-    #how-to-image {
-        display: inline-block !important;
-    }
-    #how-to-image {
-        width: 1.2em !important;
-        vertical-align: bottom !important;
-    }
-    #how-to-arrow {
-        width: 0.9em;
-        vertical-align: middle;
-        padding: 0px 1px 0px 3px;
-    }
-    p.previews-text {
-            display: inline-block !important;
-            margin: 5px 0px 1px 2px !important;
-        }
-    #how-to-description {
-        font-size: 0.9em;
-        padding: 8px;
-        font-style: italic;
-        margin: 0px;
-        max-width: 90%;
-    }
+html.is-iphone .multi-state-checkbox[data-state="Blur"]::after,
+html.is-iphone .multi-state-checkbox[data-state="Black"]::after {
+    top: -2px;
+    left: -3px;
+}
+
+html.is-iphone body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+html.is-iphone #delay-content {
+    margin: auto;
+    width: 50%;
+}
+
+html.is-iphone #delay-content img {
+    width: 60% !important;
+    margin-bottom: 10px !important;
+}
+
+html.is-iphone #how-to-image {
+    display: inline-block !important;
+}
+
+html.is-iphone #how-to-image {
+    width: 1.2em !important;
+    vertical-align: bottom !important;
+}
+
+html.is-iphone #how-to-arrow {
+    width: 0.9em;
+    vertical-align: middle;
+    padding: 0px 1px 0px 3px;
+}
+
+html.is-iphone p.previews-text {
+    display: inline-block !important;
+    margin: 5px 0px 1px 2px !important;
+}
+
+html.is-iphone #how-to-description {
+    font-size: 0.9em;
+    padding: 8px;
+    font-style: italic;
+    margin: 0px;
+    max-width: 90%;
 }
 
 /* when larger then iPhone, don't show the iphone-only toggles */
-@media only screen and (min-device-width: 768px) {
-    .platform-iphone {
-        display: none;
-    }
+html.not-iphone .platform-iphone {
+    display: none;
 }
 
 button[id$="AddElementButton"], #saveButton {
